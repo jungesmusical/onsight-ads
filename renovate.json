@@ -1,0 +1,49 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"description": "Copy of the organisation's preset, which is private and cannot be read from a public repository.",
+	"extends": ["config:best-practices"],
+	"timezone": "Europe/Berlin",
+	"assignees": ["mayfinn"],
+	"separateMinorPatch": true,
+	"major": {
+		"dependencyDashboardApproval": true
+	},
+	"lockFileMaintenance": {
+		"enabled": true,
+		"schedule": ["* 0-3 1 * *"]
+	},
+	"vulnerabilityAlerts": {
+		"labels": ["security"]
+	},
+	"packageRules": [
+		{
+			"description": "Exact versions, so that lockfile maintenance only moves transitive packages.",
+			"matchManagers": ["npm"],
+			"matchDepTypes": ["dependencies"],
+			"rangeStrategy": "pin"
+		},
+		{
+			"matchUpdateTypes": ["patch"],
+			"groupName": "patch updates"
+		},
+		{
+			"matchUpdateTypes": ["minor"],
+			"groupName": "minor updates",
+			"schedule": ["* 0-3 1 * *"]
+		},
+		{
+			"description": "0.x may break in any release, so its patches count as minor.",
+			"matchUpdateTypes": ["patch"],
+			"matchCurrentVersion": "/^v?0\\./",
+			"groupName": "minor updates",
+			"schedule": ["* 0-3 1 * *"]
+		},
+		{
+			"description": "Actions run next to the deploy key, and a hijacked tag looks like a digest update.",
+			"matchManagers": ["github-actions"],
+			"matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
+			"groupName": "GitHub Actions",
+			"schedule": ["* 0-3 1 * *"]
+		}
+	]
+}
